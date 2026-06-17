@@ -1,0 +1,5 @@
+# CV pipeline deps — kept separate from the lightweight clipper app venv.
+# Install into a dedicated venv:  python3 -m venv .venv-analyzer && .venv-analyzer/bin/pip install -r analyzer/requirements-analyzer.txt
+ultralytics>=8.3
+opencv-python>=4.10
+numpy

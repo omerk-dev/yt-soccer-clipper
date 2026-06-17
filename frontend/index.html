@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube Clipper</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>⚽ YouTube Clipper</h1>
+    <p class="sub">Paste a video URL, mark the moments, get one stitched clip.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="url-row">
+        <input id="url" type="text" placeholder="https://www.youtube.com/watch?v=..." />
+        <button id="load-btn" class="primary">Load</button>
+      </div>
+    </section>
+
+    <section class="card player-card hidden" id="player-card">
+      <div id="player"></div>
+      <div class="player-controls">
+        <span class="now">Current: <strong id="current-time">0:00</strong></span>
+        <div class="spacer"></div>
+        <button id="set-start">Set start</button>
+        <button id="set-end">Set end</button>
+        <button id="add-seg" class="primary">Add segment</button>
+      </div>
+      <div class="speed-row">
+        <span class="muted">Speed</span>
+        <div class="speed-btns" id="speed-btns"></div>
+      </div>
+      <p class="hint">
+        <strong>Shortcuts:</strong>
+        <kbd>Space</kbd>/<kbd>K</kbd> play·pause ·
+        <kbd>←</kbd>/<kbd>→</kbd> ±5s ·
+        <kbd>J</kbd>/<kbd>L</kbd> ±10s ·
+        <kbd>↑</kbd>/<kbd>↓</kbd> volume ·
+        <kbd>&lt;</kbd>/<kbd>&gt;</kbd> speed ·
+        <kbd>0</kbd>–<kbd>9</kbd> jump to % ·
+        <kbd>M</kbd> mute ·
+        <kbd>[</kbd>/<kbd>]</kbd> mark start·end
+      </p>
+      <div class="seg-inputs">
+        <label>Start <input id="seg-start" type="text" placeholder="0:30" /></label>
+        <label>End <input id="seg-end" type="text" placeholder="0:35" /></label>
+      </div>
+    </section>
+
+    <section class="card hidden" id="segments-card">
+      <h2>Segments</h2>
+      <ul id="seg-list"></ul>
+      <div class="total">Total clip length: <strong id="total-len">0:00</strong></div>
+      <button id="create-btn" class="primary big">Create clip</button>
+    </section>
+
+    <section class="card hidden" id="status-card">
+      <h2>Status</h2>
+      <p id="status-text">—</p>
+      <div class="progress"><div id="progress-bar"></div></div>
+      <a id="download-link" class="primary big hidden" href="#" download>⬇ Download clip</a>
+    </section>
+  </main>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="app.js"></script>
+</body>
+</html>

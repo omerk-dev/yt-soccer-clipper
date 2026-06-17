@@ -1,0 +1,203 @@
+:root {
+  --bg: #0f1115;
+  --card: #181b22;
+  --border: #272b35;
+  --text: #e6e8ec;
+  --muted: #9aa0ab;
+  --accent: #4f8cff;
+  --accent-hover: #3a78f0;
+  --danger: #ff5c5c;
+  --ok: #3ecf8e;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+header {
+  text-align: center;
+  padding: 2rem 1rem 0.5rem;
+}
+header h1 { margin: 0; font-size: 1.8rem; }
+.sub { color: var(--muted); margin: 0.25rem 0 0; }
+
+main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.25rem;
+}
+.card h2 { margin: 0 0 0.75rem; font-size: 1.1rem; }
+
+.hidden { display: none !important; }
+
+input[type="text"] {
+  background: #0f1218;
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 9px;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.95rem;
+  outline: none;
+}
+input[type="text"]:focus { border-color: var(--accent); }
+
+.url-row { display: flex; gap: 0.6rem; }
+.url-row input { flex: 1; }
+
+button, .primary {
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: #20242e;
+  color: var(--text);
+  border-radius: 9px;
+  padding: 0.55rem 0.9rem;
+  font-size: 0.9rem;
+  transition: background 0.15s, border-color 0.15s;
+}
+button:hover { background: #2a2f3b; }
+button.primary, a.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+  text-decoration: none;
+}
+button.primary:hover, a.primary:hover { background: var(--accent-hover); }
+button.big, a.big {
+  width: 100%;
+  text-align: center;
+  padding: 0.8rem;
+  font-size: 1rem;
+  margin-top: 0.5rem;
+  display: inline-block;
+}
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+#player {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+}
+#player iframe { width: 100%; height: 100%; }
+
+.player-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+  flex-wrap: wrap;
+}
+.player-controls .spacer { flex: 1; }
+.now { color: var(--muted); }
+.now strong { color: var(--text); }
+
+.speed-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+}
+.muted { color: var(--muted); font-size: 0.9rem; }
+.speed-btns { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+.speed-btns button {
+  padding: 0.3rem 0.55rem;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+.speed-btns button.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin: 0.75rem 0 0;
+  line-height: 1.9;
+}
+.hint kbd {
+  background: #0f1218;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  padding: 0.05rem 0.35rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  color: var(--text);
+}
+
+.seg-inputs {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+.seg-inputs label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.seg-inputs input { width: 110px; }
+
+#seg-list { list-style: none; padding: 0; margin: 0; }
+#seg-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.2rem;
+  border-bottom: 1px solid var(--border);
+}
+#seg-list li:last-child { border-bottom: none; }
+.seg-idx {
+  width: 1.6rem; height: 1.6rem;
+  display: grid; place-items: center;
+  background: #20242e; border-radius: 6px;
+  font-size: 0.8rem; color: var(--muted);
+}
+.seg-range { font-variant-numeric: tabular-nums; }
+.seg-dur { color: var(--muted); font-size: 0.85rem; }
+.seg-list-spacer { flex: 1; }
+.remove-btn {
+  border-color: transparent;
+  background: transparent;
+  color: var(--danger);
+  padding: 0.3rem 0.5rem;
+}
+.remove-btn:hover { background: rgba(255,92,92,0.12); }
+
+.total, .empty { color: var(--muted); margin: 0.75rem 0 0; }
+.total strong { color: var(--text); }
+
+.progress {
+  background: #0f1218;
+  border-radius: 999px;
+  height: 8px;
+  overflow: hidden;
+  margin: 0.75rem 0;
+}
+#progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  transition: width 0.3s;
+}
+#status-text.error { color: var(--danger); }
+#status-text.done { color: var(--ok); }

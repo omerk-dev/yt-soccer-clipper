@@ -1,0 +1,18 @@
+# virtualenvs
+.venv*/
+__pycache__/
+*.pyc
+
+# runtime data: downloaded sources, generated clips, analysis artifacts
+data/
+
+# large binaries (re-downloaded / auto-fetched — see SETUP_3090.md)
+*.mp4
+*.pt
+*.pth
+analyzer/models/
+
+.DS_Store
+
+# stray screenshots
+screencapture-*.png

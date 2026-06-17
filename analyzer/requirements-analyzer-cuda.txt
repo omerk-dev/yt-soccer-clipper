@@ -1,0 +1,14 @@
+# Analyzer deps for the Ubuntu + RTX 3090 box (CUDA).
+#
+# Use Python 3.11 or 3.12 — NOT 3.13/3.14 (boxmot/easyocr lack wheels there,
+# which is exactly what blocked us on the Mac).
+#
+# 1) Install CUDA torch FIRST (pick the cuXXX matching your driver), e.g.:
+#      pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
+# 2) Then: pip install -r requirements-analyzer-cuda.txt
+ultralytics>=8.3
+opencv-python>=4.10
+numpy<2.3
+gdown
+boxmot>=11            # strong trackers (BoT-SORT/StrongSORT) with OSNet ReID built in
+easyocr              # starting point for jersey-number (#8) OCR
